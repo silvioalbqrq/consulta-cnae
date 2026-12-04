@@ -9,7 +9,7 @@ if '9900800' not in ids:
                 'descricao': 'Organismos internacionais e outras instituicoes extraterritoriais',
                 'divisao': '99', 'status': 'VEDADO', 'anexos': '', 'fatorR': 'NAO',
                 'motivo': 'Organismos internacionais/extraterritoriais - vedado', 'origem': 'regra',
-                'base': 'LC 123/2006, art. 17 - atividade impeditiva (sem anexo)'})
+                'base': 'Res. CGSN 140/2018, Anexo VI (art. 8º, §1º) - CNAE impeditivo (sem anexo)'})
 aliases = {'1610201': ('1610-2/01', '1610-2/03'), '1610202': ('1610-2/02', '1610-2/04'),
            '4541205': ('4541-2/05', '4541-2/06'), '4713001': ('4713-0/01', '4713-0/04'),
            '4713003': ('4713-0/03', '4713-0/05'), '5611202': ('5611-2/02', '5611-2/04')}

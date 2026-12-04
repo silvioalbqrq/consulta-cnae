@@ -314,8 +314,8 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
       <p class="sub">Fonte: Subclasses 2.3 × IBGE · LC 123/147/155 · CGSN 140/2018</p>
       <div style="font-size:13.5px;line-height:1.7">
         <span class="pill p-ok">OPTANTE</span> permite Simples, anexo único.<br>
-        <span class="pill p-amb">AMBÍGUO</span> permite, mas depende do <b>Fator R</b> (folha ÷ receita ≥ 28% → III, senão V) ou de análise.<br>
-        <span class="pill p-bad">VEDADO</span> art. 17 — sem anexo.<br>
+        <span class="pill p-amb">AMBÍGUO</span> permite, mas depende do <b>Fator R</b> (folha ÷ receita ≥ 28% → III, senão V) ou de <b>Anexo VII</b> (declaração de que não exerce a parte impeditiva).<br>
+        <span class="pill p-bad">VEDADO</span> CNAE impeditivo (Anexo VI da Res. CGSN 140/2018) ou art. 17 — sem anexo.<br>
         <span class="pill p-des">DESATIVADA</span> código 2.2 antigo — use o correspondente.<br>
         <span class="pill p-mei">MEI</span> ocupação do Anexo XI (Res. CGSN 140/2018) — permite MEI.<br><br>
         <b>Base legal por anexo</b> (ver fundamento exato na ficha de cada CNAE):<br>
@@ -439,7 +439,8 @@ function openD(id){
   dCode.textContent=x.cnae+" · Divisão "+x.divisao;dDesc.textContent=x.descricao;dPill.innerHTML=pill(x.status)+revBadge(x)+(x.mei==="SIM"?' <span class="pill p-mei">MEI</span>':"");
   let html='<div class="kv"><b>Anexos</b><span>'+(x.anexos&&x.anexos!=="?"?x.anexos:(x.status==="VEDADO"?"— (vedado)":x.status==="DESATIVADA"?"—":"— (a validar)"))+'</span><b>Fator R</b><span>'+(x.fatorR==="SIM"?"Sim — folha ÷ receita ≥ 28% → III, senão V":"Não")+'</span><b>Base legal</b><span>'+(x.base||"—")+'</span><b>Motivo</b><span>'+x.motivo+' ('+x.origem+')</span></div>';
   if(x.fatorR==="SIM")html+='<div class="alert y"><b>Ambíguo / Fator R.</b> Calcule na seção Simulador.</div>';
-  if(x.status==="VEDADO")html+='<div class="alert r"><b>Vedado</b> (art. 17, LC 123/2006). Sem anexo.</div>';
+  if(x.status==="AMBIGUO"&&x.fatorR!=="SIM")html+='<div class="alert y"><b>Ambíguo — Anexo VII.</b> A opção é aceita com declaração de que a empresa não exerce a parte impeditiva.</div>';
+  if(x.status==="VEDADO")html+='<div class="alert r"><b>Vedado</b> ('+((x.base||"").includes("Anexo VI")?"Anexo VI, Res. CGSN 140/2018":"art. 17, LC 123/2006")+'). Sem anexo.</div>';
   if(x.revisar)html+='<div class="alert y"><b>Classificação a validar.</b> Esta linha veio de regra por divisão, não de revisão individual — confirme o enquadramento.</div>';
   if(x.status==="DESATIVADA")html+='<div class="alert y"><b>Código 2.2 desativado.</b> Use o correspondente.</div>';
   if(x.mei==="SIM")html+='<div class="alert y"><b>Permite MEI</b> (Anexo XI, Res. CGSN 140/2018)'+(x.mei_iss?' · ISS no DAS: <b>'+(x.mei_iss==="S"?"sim":"não")+'</b>':"")+'.'+(ocups.length?'<br><b>Ocupações:</b> '+ocups.join(" · "):"")+'</div>';

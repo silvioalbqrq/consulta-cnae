@@ -5,13 +5,13 @@ Dashboard estático (GitHub Pages) para consultar as subclasses CNAE 2.3 e ver s
 ## Números da base
 
 - 1.338 linhas = 1.331 subclasses 2.3 + 9900-8/00 + 6 aliases 2.2 desativados
-- OPTANTE 1.114 · AMBÍGUO 105 · VEDADO 113 · DESATIVADA 6
-- 32 linhas marcadas `revisar` (motivo manda "validar/verificar") aparecem com o selo **VALIDAR** na tabela, na ficha e no veredito do arquivo
+- OPTANTE 1.083 · AMBÍGUO 124 · VEDADO 125 · DESATIVADA 6
+- 24 linhas marcadas `revisar` (motivo manda "validar/verificar") aparecem com o selo **VALIDAR** na tabela, na ficha e no veredito do arquivo
 
 ## MEI (Anexo XI, Res. CGSN 140/2018, Tabelas A e B)
 
 - 471 ocupações → **351 CNAEs** (`mei_cnaes.json`), todos presentes na base 2.3
-- 345 OPTANTE + 6 AMBÍGUO; 3 exceções aplicadas sobre a regra geral (1220-4/99 fumo, 4929-9/02 fretamento metropolitano, 9700-5/00 diarista)
+- 340 OPTANTE + 11 AMBÍGUO; 2 exceções aplicadas sobre a regra geral (1220-4/99 fumo, 9700-5/00 diarista)
 - Selo MEI na tabela e na ficha (ocupações + ISS no DAS) + filtro "Somente MEI" + CSV com colunas mei/mei_iss/mei_ocupacoes
 
 ## Arquivos
@@ -55,4 +55,4 @@ Abra `http://localhost:8000/`. TXT funciona via `file://`; PDF/imagem precisam d
 
 ## Critérios
 
-Art. 17 (vedado), Fator R / multi-anexo (ambíguo), resto optante com anexo I–V (LC 123/147/155, CGSN 140/2018). Ferramenta educacional — não substitui parecer técnico ou assessoria contábil.
+Art. 17 e Anexo VI da Res. CGSN 140/2018 (vedado), Anexo VII (ambíguo com declaração), Fator R / multi-anexo (ambíguo), resto optante com anexo I–V (LC 123/147/155, CGSN 140/2018). Ferramenta educacional — não substitui parecer técnico ou assessoria contábil.

@@ -17,6 +17,7 @@ MAP = {
 "4618401":{"a":["V"],"fatorR":True},"4618402":{"a":["V"],"fatorR":True},"4619200":{"a":["V"],"fatorR":True},
 "4711301":{"a":["I"]},"4711302":{"a":["I"]},"4721102":{"a":["I"]},
 "4723700":{"a":["I"]},"4751201":{"a":["I"]},"4751202":{"a":["III"]},
+"1113502":{"a":["II"]},
 "5611201":{"a":["I"]},"5611203":{"a":["I"]},"5611204":{"a":["I"]},"5620102":{"a":["III"]},
 "5811500":{"a":["III"]},"5821200":{"a":["V"],"fatorR":True},"5911101":{"a":["III"]},
 "6201501":{"a":["V"],"fatorR":True},"6202300":{"a":["III"],"fatorR":True},"6203100":{"a":["V"],"fatorR":True},"6204000":{"a":["V"],"fatorR":True},
@@ -51,6 +52,26 @@ MAP = {
 "1220401":{"vedado":True},"2092700":{"vedado":True},
 "8411160":{"vedado":True},"9420100":{"vedado":True},"9491000":{"vedado":True},"9492800":{"vedado":True},
 }
+
+# Res. CGSN 140/2018: Anexo VI (art. 8º, §1º) impede a opção; Anexo VII (art. 8º, §2º)
+# abrange parte impeditiva e parte permitida e exige declaração na opção.
+# Red. Res. 143/2018; Anexo VII com acréscimo da Res. 156/2020 e exclusões da Res. 150/2019.
+VED_VI = set("""
+1220401 1220402 1220403 2092401 2550101 2550102 2910701 3091101 3511501 3511502 3512300 3513100
+3514000 4110700 4636202 4912401 4922101 4922102 5310501 6410700 6421200 6422100 6423900 6424701
+6424702 6424703 6424704 6431000 6432800 6433600 6434400 6435201 6435202 6435203 6436100 6437900
+6438701 6438799 6440900 6450600 6461100 6462000 6463800 6470101 6470102 6470103 6491300 6492100
+6499901 6499902 6499903 6499904 6499905 6499999 6511101 6511102 6512000 6520100 6530800 6541300
+6542100 6611801 6611802 6611803 6611804 6612601 6612602 6612603 6612604 6612605 6619301 6619303
+6619304 6810202 6810203 6911702 6912500 7820500 7830200 8112500 8299704 8411600 8412400 8413200
+8421300 8422100 8423000 8424800 8425600 8430200 8550301 9411100 9412001 9412099 9420100 9430800
+9491000 9492800 9493600 9499500 9900800
+""".split())
+AMB_VII = set("""
+1113502 4635402 4635403 4635499 4684299 4924800 4929902 4929904 4929999 4950700 5011402 5091202
+5099801 5099899 5111100 5112901 5112999 5229001 5229099 6619302 6619399 8299799
+""".split())
+
 VED_PREFIX = ("6410","6421","6422","6423","6424","6431","6432","6433","6434","6435","6440","6450","6470","6630",
 "8411","8412","8413","8421","8422","8423","8424","8425","9420","9430","9491","9492","9493","9499",
 "1220","2092","6010","6021")
@@ -65,7 +86,7 @@ def enquadrar(cid, div, desc):
         return False, [], False, "Prefixo com vedação típica art.17 (financeiro/adm.pública/associativo/fumo/explosivos/rádio/TV)", "regra"
     d2 = (div or "")[:2]
     U = (desc or "").upper()
-    if d2 in ("49","50","51") and ("PASSAGEIR" in U or "COLETIVO" in U) and ("INTERMUNICIPAL" in U or "INTERESTADUAL" in U or "INTERNACIONAL" in U):
+    if d2 in ("49","50","51") and cid not in AMB_VII and ("PASSAGEIR" in U or "COLETIVO" in U) and ("INTERMUNICIPAL" in U or "INTERESTADUAL" in U or "INTERNACIONAL" in U):
         return False, [], False, "Transporte intermunicipal/interestadual/internacional de passageiros — vedado", "regra"
     try:
         dn = int(d2)
@@ -169,7 +190,13 @@ for a in anexo:
     div = b.get("div", "")
     desc = a["desc"]
     perm, anexos, fr, motivo, origem = enquadrar(cid, div, desc)
-    if not perm:
+    if cid in VED_VI:
+        status, anexos, fr = "VEDADO", [], False
+        motivo, origem = "Anexo VI da Res. CGSN 140/2018 - CNAE impeditivo", "anexo-VI"
+    elif cid in AMB_VII:
+        status = "AMBIGUO"
+        motivo, origem = "Anexo VII - abrange parte impeditiva e parte permitida; exige declaração na opção", "anexo-VII"
+    elif not perm:
         status = "VEDADO"
     elif fr or len(anexos) > 1 or "?" in anexos:
         status = "AMBIGUO"
@@ -187,7 +214,11 @@ for a in anexo:
     elif cid in ("8630501", "8630503"):
         base = "LC 123/2006, art. 18, §5º-B, XIX e §5º-M, I + Anexo III (Fator R define III ou V)"
     elif cid == "6619399":
-        base = "Res. CGSN 140/2018, art. 8º, §2º e Anexo VII + LC 123/2006, art. 18, §5º-I e §5º-J (Fator R: ≥ 28% → Anexo III; senão Anexo V)"
+        base = "LC 123/2006, art. 18, §5º-I e §5º-J (Fator R: ≥ 28% → Anexo III; senão Anexo V)"
+    if cid in VED_VI:
+        base = "Res. CGSN 140/2018, Anexo VI (art. 8º, §1º) - CNAE impeditivo (sem anexo)"
+    elif cid in AMB_VII:
+        base = "Res. CGSN 140/2018, Anexo VII (art. 8º, §2º) - declarar que não exerce a parte impeditiva; " + base
     out.append({
         "cnae": a["cnae"], "id": cid, "descricao": desc, "divisao": div,
         "status": status, "anexos": ",".join(anexos),

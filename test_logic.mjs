@@ -89,6 +89,18 @@ test("reparação e manutenção de veículos é Anexo III (não I)", () => {
   assert.equal(byId["4530703"].anexos, "I", "comércio de peças continua no Anexo I");
 });
 
+test("Anexos VI e VII da Res. CGSN 140/2018", () => {
+  const fs = require("node:fs");
+  const cls = JSON.parse(fs.readFileSync(new URL("./classificacao_simples_23.json", import.meta.url), "utf8"));
+  const byId = Object.fromEntries(cls.map(x => [x.id, x]));
+  for (const id of ["4110700", "6810202", "6810203", "4636202", "6911702", "6912500", "8112500", "8299704", "8430200", "8550301", "2910701"]) {
+    assert.equal(byId[id].status, "VEDADO", id + " está no Anexo VI");
+  }
+  for (const id of ["6619302", "6619399", "4924800", "4929902", "5091202", "5111100", "8299799", "4635402", "1113502"]) {
+    assert.equal(byId[id].status, "AMBIGUO", id + " está no Anexo VII");
+  }
+});
+
 test("âncoras de classificação por anexo", () => {
   const fs = require("node:fs");
   const cls = JSON.parse(fs.readFileSync(new URL("./classificacao_simples_23.json", import.meta.url), "utf8"));
