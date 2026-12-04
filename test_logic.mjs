@@ -99,6 +99,12 @@ test("Anexos VI e VII da Res. CGSN 140/2018", () => {
   for (const id of ["6619302", "6619399", "4924800", "4929902", "5091202", "5111100", "8299799", "4635402", "1113502"]) {
     assert.equal(byId[id].status, "AMBIGUO", id + " está no Anexo VII");
   }
+  // fora dos Anexos VI/VII: a lei não veda (art. 17, VI e X, "c")
+  for (const [id, anexo] of [["1111901", "II"], ["1113501", "II"], ["4921302", "III"], ["5022002", "III"], ["7810800", "III"]]) {
+    assert.equal(byId[id].status, "OPTANTE", id + " não está no Anexo VI");
+    assert.equal(byId[id].anexos, anexo, id);
+  }
+  assert.equal(byId["6621502"].status, "AMBIGUO", "auditoria atuarial é Anexo V com Fator R");
 });
 
 test("âncoras de classificação por anexo", () => {
