@@ -259,6 +259,16 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
     <button class="kpi" data-k="MEI" aria-pressed="false"><span class="ic i-m" aria-hidden="true">🧾</span><span><small>Permite MEI</small><b id="kM">—</b></span></button>
   </div>
 
+  <div class="panel" style="margin-top:14px" aria-label="Consultar CNAE ou atividade">
+    <h2>🔎 Consultar CNAE ou atividade</h2>
+    <p class="sub">Digite o código CNAE ou uma atividade para ver se pode optar pelo Simples, em qual anexo e se depende do Fator R.</p>
+    <form id="cqForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div class="gsearch" style="flex:1;min-width:240px">🔎<input id="cq" placeholder="CNAE ou atividade (ex: 6201501, software, transporte)" autocomplete="off" aria-label="Consultar CNAE ou atividade"></div>
+      <button class="btn" type="submit">Consultar</button>
+    </form>
+    <div id="cqOut" aria-live="polite" style="margin-top:12px"></div>
+  </div>
+
   <div class="panel" style="margin-top:14px" aria-label="Analisar arquivo com CNAEs">
     <div class="printh"><b>Consulta CNAE — Análise de enquadramento no Simples Nacional</b><br><small id="printDate"></small></div>
     <h2 class="noprint">📄 Analisar cartão CNPJ / arquivo</h2>
@@ -405,15 +415,18 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceW
 function pill(s){if(s==="DESATIVADA")return '<span class="pill p-des">DESATIVADA</span>';if(s==="OPTANTE")return '<span class="pill p-ok">OPTANTE</span>';if(s==="VEDADO")return '<span class="pill p-bad">VEDADO</span>';return '<span class="pill p-amb">AMBÍGUO</span>';}
 function revBadge(x){return x&&x.revisar?' <span class="pill p-rev" title="Classificação por regra — confirme antes de concluir">VALIDAR</span>':"";}
 
+function buscaTexto(q){
+  const d=soDig(q);
+  if(d.length>=2&&/\d/.test(q))return DATA.filter(x=>x.id.includes(d));
+  if(q.length<2)return DATA;
+  const SIN={venda:"comercio",carro:"veiculo",advocacia:"advocat",ti:"tecnologia",software:"programa",medico:"medic"};
+  const termos=q.split(/\s+/).map(t=>SIN[t]||t);
+  return DATA.map(x=>{const b=BASE[x.id];const h=norm(x.descricao+" "+(((b&&(b.a||b.ativ))||[]).join(" ")));let s=0;const ok=termos.every(t=>{if(h.includes(t)){s+=t.length;return true;}return false;});return ok?{x,s}:null;}).filter(Boolean).sort((a,b)=>b.s-a.s).map(o=>o.x);
+}
+
 function filtrados(){
-  const q=norm(document.getElementById("q").value.trim()),d=soDig(q);
-  let arr=DATA;
-  if(d.length>=2&&/\d/.test(q)){arr=arr.filter(x=>x.id.includes(d));}
-  else if(q.length>=2){
-    const SIN={venda:"comercio",carro:"veiculo",advocacia:"advocat",ti:"tecnologia",software:"programa",medico:"medic"};
-    const termos=q.split(/\s+/).map(t=>SIN[t]||t);
-    arr=arr.map(x=>{const b=BASE[x.id];const h=norm(x.descricao+" "+(((b&&(b.a||b.ativ))||[]).join(" ")));let s=0;const ok=termos.every(t=>{if(h.includes(t)){s+=t.length;return true;}return false;});return ok?{x,s}:null;}).filter(Boolean).sort((a,b)=>b.s-a.s).map(o=>o.x);
-  }
+  const q=norm(document.getElementById("q").value.trim());
+  let arr=buscaTexto(q);
   if(st)arr=arr.filter(x=>x.status===st);
   if(anexos.size)arr=arr.filter(x=>(x.anexos||"").split(",").some(a=>anexos.has(a)));
   if(div)arr=arr.filter(x=>x.divisao===div);
@@ -470,6 +483,26 @@ dClose.onclick=closeD;veil.onclick=closeD;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();});
 
 let t=null;q.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{limit=60;render();updateURL();},130);});
+
+const cq=document.getElementById("cq"),cqOut=document.getElementById("cqOut");
+function consultar(){
+  const qv=norm(cq.value.trim());
+  if(!qv){cqOut.innerHTML="";return;}
+  const d=soDig(qv),arr=buscaTexto(qv);
+  const x=arr.find(v=>v.id===d)||(d.length>=5?arr.find(v=>v.id.startsWith(d)):null);
+  if(x){
+    cqOut.innerHTML='<div style="border:1.5px solid var(--line);border-radius:10px;padding:12px">'+
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">'+x.cnae+'</span>'+pill(x.status)+revBadge(x)+(x.mei==="SIM"?'<span class="pill p-mei">MEI</span>':"")+'</div>'+
+      '<div style="margin:6px 0 10px;font-weight:600">'+x.descricao+'</div>'+
+      '<div class="kv" style="margin:0"><b>Anexos</b><span>'+(x.anexos||"—")+'</span><b>Fator R</b><span>'+(x.fatorR==="SIM"?"Sim — folha ÷ receita ≥ 28% → III, senão V":"Não")+'</span><b>Base legal</b><span>'+(x.base||"—")+'</span><b>Motivo</b><span>'+x.motivo+'</span></div>'+
+      '<div style="margin-top:10px"><button class="btn ghost" onclick="openD(\''+x.id+'\')">Ver ficha completa</button></div></div>';
+    return;
+  }
+  if(!arr.length){cqOut.innerHTML='<div class="empty">Nenhum CNAE ou atividade encontrada. Tente outro termo.</div>';return;}
+  cqOut.innerHTML='<div style="font-size:12.5px;color:var(--mut);margin-bottom:6px"><b>'+arr.length+'</b> resultado(s) — clique para abrir a ficha:</div>'+
+    arr.slice(0,6).map(v=>'<button class="btn ghost" style="display:flex;width:100%;justify-content:space-between;gap:10px;margin:4px 0;text-align:left" onclick="openD(\''+v.id+'\')"><span><span class="mono">'+v.cnae+'</span> · '+v.descricao+'</span>'+pill(v.status)+'</button>').join("");
+}
+document.getElementById("cqForm").addEventListener("submit",e=>{e.preventDefault();consultar();});
 
 document.querySelectorAll(".kpi").forEach(k=>k.addEventListener("click",()=>{
   document.querySelectorAll(".kpi").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");});
