@@ -106,7 +106,7 @@ def enquadrar(cid, div, desc):
     # shortcut: divisoes 64-66 marcadas em bloco como vedadas; a lista oficial separa Anexo VI (impeditivos)
     # de Anexo VII (ambiguos, opcao aceita com declaracao). Upgrade quando a lista oficial for transcrita.
     if d2 in ("64","65","66"):
-        return False, [], False, "Financeiro/seguros — em geral vedado (Res. CGSN 140/2018, Anexo VI); Anexo VII (ambíguos) exige análise: ex. 6619-3/02, 6619-3/99, 6622-3/00", "regra"
+        return False, [], False, "Financeiro/seguros — em geral vedado (Res. CGSN 140/2018, Anexo VI); no Anexo VII (ambíguos) a opção exige declaração de que não exerce a parte vedada — ex.: 6619-3/99", "regra"
     if d2 == "68":
         return True, ["III"], False, "Imobiliárias — Anexo III", "regra"
     if d2 == "69":
