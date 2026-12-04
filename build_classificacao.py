@@ -21,7 +21,7 @@ MAP = {
 "5811500":{"a":["III"]},"5821200":{"a":["V"],"fatorR":True},"5911101":{"a":["III"]},
 "6201501":{"a":["V"],"fatorR":True},"6202300":{"a":["III"],"fatorR":True},"6203100":{"a":["V"],"fatorR":True},"6204000":{"a":["V"],"fatorR":True},
 "6209100":{"a":["V"],"fatorR":True},"6311900":{"a":["V"],"fatorR":True},"6319400":{"a":["V"],"fatorR":True},
-"6619302":{"a":["III"]},"6621501":{"a":["V"],"fatorR":True},"6622300":{"a":["III"]},
+"6619302":{"a":["III"]},"6619399":{"a":["III","V"],"fatorR":True,"m":"Anexo VII (código ambíguo) - opção aceita com declaração de que não exerce a parte vedada (câmbio/gestão de crédito)"},"6621501":{"a":["V"],"fatorR":True},"6622300":{"a":["III"]},
 "3250706":{"a":["III"],"fatorR":True},
 "6810201":{"a":["III"]},"6821801":{"a":["III"],"fatorR":True},"6821802":{"a":["III"],"fatorR":True},
 "6822600":{"a":["III"],"fatorR":True},"6911701":{"a":["IV"]},
@@ -103,8 +103,10 @@ def enquadrar(cid, div, desc):
         if re.match(r"^(62015|62031|62040|62091|63119|63194|62012|58212)", cid):
             return True, ["V"], True, "TI/software — V (15,5%), pode ir ao III (6%) com Fator R", "regra"
         return True, ["III"], False, "Comunicação/TI operacional — Anexo III", "regra"
+    # shortcut: divisoes 64-66 marcadas em bloco como vedadas; a lista oficial separa Anexo VI (impeditivos)
+    # de Anexo VII (ambiguos, opcao aceita com declaracao). Upgrade quando a lista oficial for transcrita.
     if d2 in ("64","65","66"):
-        return False, [], False, "Financeiro/seguros — em geral vedado, exceto 6619-3/02 e 6622-3/00", "regra"
+        return False, [], False, "Financeiro/seguros — em geral vedado (Res. CGSN 140/2018, Anexo VI); Anexo VII (ambíguos) exige análise: ex. 6619-3/02, 6619-3/99, 6622-3/00", "regra"
     if d2 == "68":
         return True, ["III"], False, "Imobiliárias — Anexo III", "regra"
     if d2 == "69":
@@ -184,6 +186,8 @@ for a in anexo:
         base = "LC 123/2006, art. 18, §5º-D e §5º-M, II + Anexo III (Fator R define III ou V)"
     elif cid in ("8630501", "8630503"):
         base = "LC 123/2006, art. 18, §5º-B, XIX e §5º-M, I + Anexo III (Fator R define III ou V)"
+    elif cid == "6619399":
+        base = "Res. CGSN 140/2018, art. 8º, §2º e Anexo VII + LC 123/2006, art. 18, §5º-I e §5º-J (Fator R: ≥ 28% → Anexo III; senão Anexo V)"
     out.append({
         "cnae": a["cnae"], "id": cid, "descricao": desc, "divisao": div,
         "status": status, "anexos": ",".join(anexos),
