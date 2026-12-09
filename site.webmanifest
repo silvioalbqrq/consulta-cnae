@@ -1,0 +1,18 @@
+{
+  "name": "Consulta CNAE — Simples Nacional",
+  "short_name": "Consulta CNAE",
+  "description": "Consulte qualquer CNAE subclass 2.3 e veja se opta pelo Simples Nacional, qual anexo se aplica, Fator R e se permite MEI. Simulador de alíquota efetiva.",
+  "id": "./",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1f3a",
+  "orientation": "any",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

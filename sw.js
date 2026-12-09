@@ -1,21 +1,87 @@
-const CACHE="consulta-cnae-20261103-02";
-const ASSETS=["./","./index.html","./logic.js?v=20261103-02","./dados.js?v=20261103-02"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener("fetch",e=>{
-  if(e.request.method!=="GET")return;
-  const url=new URL(e.request.url);
-  if(url.origin!==location.origin)return;
-  const data=/\/(dados|logic)\.js$/.test(url.pathname);
-  if(e.request.mode==="navigate"||data){
-    e.respondWith(fetch(e.request).then(r=>{
-      if(r&&r.status===200){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}
-      return r;
-    }).catch(()=>caches.match(e.request).then(r=>r||caches.match("./index.html"))));
+/* Service worker — cache do shell e da base para uso offline.
+   Ao publicar uma nova versão, atualize VERSION junto com <meta name="asset-v">. */
+const VERSION = "20261209a";
+const SHELL = `confcnae-shell-${VERSION}`;
+const DATA = `confcnae-data-${VERSION}`;
+
+/* Shell enxuto no precache; o dados.js (1,46 MB) entra no cache DATA na
+   primeira visita (network-first). pdf.min.js/pdf.worker entram em runtime. */
+const CORE = [
+  "./",
+  "./index.html",
+  "styles.css?v=" + VERSION,
+  "logic.js?v=" + VERSION,
+  "assets/app.js?v=" + VERSION,
+  "assets/fonts/plus-jakarta-sans-latin.woff2",
+  "site.webmanifest",
+  "favicon.svg",
+  "logo.svg",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(SHELL)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== SHELL && key !== DATA).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    event.respondWith(networkFirst(req, SHELL, "./"));
     return;
   }
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{
-    if(resp&&resp.status===200&&resp.type==="basic"){const c=resp.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}
-    return resp;
-  })));
+  if (url.pathname.endsWith("/dados.js")) {
+    event.respondWith(networkFirst(req, DATA, null, SHELL));
+    return;
+  }
+  event.respondWith(cacheFirst(req, SHELL));
 });
+
+async function networkFirst(req, cacheName, fallbackUrl, extraCacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) cache.put(req, res.clone());
+    return res;
+  } catch (err) {
+    let hit = await cache.match(req);
+    if (!hit && extraCacheName) {
+      const extra = await caches.open(extraCacheName);
+      hit = await extra.match(req);
+    }
+    if (hit) return hit;
+    if (fallbackUrl) {
+      const fallback = await cache.match(fallbackUrl);
+      if (fallback) return fallback;
+    }
+    return new Response("Sem conexão e sem cópia em cache.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
+}
+
+async function cacheFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res && res.ok) cache.put(req, res.clone());
+  return res;
+}

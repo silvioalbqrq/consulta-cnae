@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sintaxe JS
+        run: node --check logic.js && node --check assets/app.js && node --check sw.js && node --check dados.js
+      - name: Testes da lógica pura
+        run: node --test test_logic.mjs
+      - name: Regressão da base CNAE e da versão dos assets
+        run: python scripts/test_dados.py

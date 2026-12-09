@@ -9,234 +9,25 @@
 <meta property="og:description" content="Enquadramento de CNAEs no Simples Nacional (LC 123/2006). Busca, filtros, MEI e simulador de alíquota.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://silvioalbqrq.github.io/consulta-cnae/">
-<meta name="theme-color" content="#0b1f3a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://silvioalbqrq.github.io/consulta-cnae/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1626" media="(prefers-color-scheme: dark)">
+<meta name="asset-v" content="20261209a">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="site.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-<style>
-:root{
-  --navy:#0b1f3a;--navy2:#12325c;
-  --blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#eaf1fe;
-  --emerald:#0f9f6e;--emerald-light:#34d399;--emerald-soft:#e7f7f1;
-  --ink:#152033;--muted:#5f6f85;--line:#dfe7f1;
-  --bg:#f4f7fb;--card:#fff;
-  --radius:16px;
-  --shadow:0 1px 2px rgba(15,37,68,.04),0 14px 34px -14px rgba(15,37,68,.16);
-  --shadow-sm:0 1px 2px rgba(15,37,68,.06);
-  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --ok:#067a54;--okbg:#e7f7f1;--bad:#b42318;--badbg:#fef3f2;
-  --amb:#93370d;--ambbg:#fffaeb;--des:#5f6f85;--desbg:#eef3f9;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{letter-spacing:-.02em}
-
-/* topbar */
-.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topin{max-width:1280px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:1.02rem;letter-spacing:-.02em;white-space:nowrap;color:var(--navy)}
-.logo b{font-weight:800}
-.logo .mk{width:36px;height:36px;display:block}
-.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
-.gsearch{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:9px;padding:0 12px;height:42px;background:#fff;color:var(--muted);font-size:.84rem;transition:border-color .18s,box-shadow .18s}
-.gsearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.gsearch input{border:0;outline:0;background:transparent;flex:1;height:100%;font-size:.84rem;font-weight:600;color:var(--ink)}
-.gsearch input::placeholder{color:#93a2b5;font-weight:500}
-.hbtns{display:flex;gap:8px}
-
-/* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap;font-family:inherit;box-shadow:0 10px 22px -10px rgba(37,99,235,.7);transition:background .18s,border-color .18s,color .18s,transform .16s}
-.btn:active{transform:translateY(1px)}
-.btn:hover{background:var(--blue-dark)}
-.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
-.btn.ghost:hover{border-color:var(--blue);color:var(--blue);background:#fff}
-.btn.gh{background:transparent;color:var(--navy);border:1.5px solid var(--line);box-shadow:none;text-decoration:none}
-.btn.gh:hover{border-color:var(--blue);color:var(--blue)}
-
-/* hero */
-.hero{position:relative;overflow:hidden;color:#fff;padding:24px 0 64px;border-radius:0 0 28px 28px;
-  background:
-    radial-gradient(900px 420px at 82% -10%,rgba(52,211,153,.20),transparent 62%),
-    radial-gradient(700px 380px at 8% 4%,rgba(37,99,235,.38),transparent 66%),
-    linear-gradient(135deg,#0a1c35 0%,#102c50 52%,#123a6b 100%)}
-.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:46px 46px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 78%)}
-.hero-inner{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 20px}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-light);margin:0 0 6px}
-.hero h1{margin:0;font-size:clamp(1.8rem,2.6vw,2.35rem);line-height:1.12;letter-spacing:-.035em;font-weight:800;max-width:1100px}
-.hero h1 span{color:#a7f3d0}
-.hero-sub{margin:8px 0 0;max-width:860px;font-size:.92rem;color:rgba(255,255,255,.78)}
-
-/* página */
-.page{position:relative;z-index:2;max-width:1280px;margin:-40px auto 0;padding:0 20px 48px}
-
-/* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;transition:border-color .18s,box-shadow .18s,transform .18s}
-.kpi:hover{border-color:#bcd0ea;box-shadow:var(--shadow);transform:translateY(-1px)}
-.kpi.on{border:1.5px solid var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.kpi .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
-.kpi small{color:var(--muted);font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block}
-.kpi b{font-size:1.3rem;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.i-t{background:var(--blue-soft)}.i-o{background:var(--emerald-soft)}.i-a{background:var(--ambbg)}.i-v{background:var(--badbg)}.i-m{background:var(--desbg)}
-
-/* layout */
-.layout{display:grid;grid-template-columns:250px 1fr;gap:14px;margin-top:14px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px;position:sticky;top:76px}
-@media(max-width:900px){.side{position:static}}
-.side h3{margin:0 0 4px;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.fgroup{border-bottom:1px solid var(--line);padding:10px 0}
-.fgroup:last-of-type{border:0}
-.fitem{display:flex;align-items:center;gap:9px;padding:7px 6px;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:8px;color:var(--ink);transition:background .18s}
-.fitem:hover{background:#f2f6fb}
-.fitem input{accent-color:var(--blue);width:15px;height:15px;flex:none}
-.fitem .n{margin-left:auto;font-size:.66rem;font-weight:700;color:var(--muted);background:#f2f6fb;border-radius:6px;padding:1px 7px}
-.side select{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;font-size:.82rem;font-weight:600;margin-top:4px;background:#fff;color:var(--ink)}
-.side select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-
-/* tabela */
-.main{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
-.main-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted);flex-wrap:wrap;background:#fbfdff}
-.main-h b{color:var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:.8rem}
-th{text-align:left;font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:#f7fafd;position:sticky;top:0;z-index:1}
-td{padding:10px 12px;border-bottom:1px solid #edf2f8;vertical-align:top}
-tbody tr{cursor:pointer}
-tbody tr:hover{background:#f8fbff}
-.mono{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--blue)}
-.pill{display:inline-block;font-size:.62rem;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;letter-spacing:.02em}
-.p-ok{background:var(--emerald-soft);color:var(--ok)}
-.p-bad{background:var(--badbg);color:var(--bad)}
-.p-amb{background:var(--ambbg);color:var(--amb);border:1px solid #fedf89}
-.p-des{background:var(--desbg);color:var(--des)}
-.p-mei{background:var(--blue-soft);color:var(--blue);border:1px solid #c7d8f8}
-.p-rev{background:#f4f0ff;color:#5b21b6;border:1px dashed #ddd6fe}
-.tag{display:inline-block;background:#f2f6fb;color:var(--navy);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.66rem;font-weight:700}
-.more{display:block;width:100%;border:0;background:none;padding:13px;font-size:.8rem;color:var(--blue);font-weight:700;cursor:pointer}
-.more:hover{background:#f8fbff}
-.empty{padding:30px;text-align:center;color:var(--muted);font-size:.84rem}
-
-/* drawer */
-.drawer-veil{position:fixed;inset:0;background:rgba(10,22,36,.55);z-index:40;display:none}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#fff;z-index:41;box-shadow:-12px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column}
-body.dopen .drawer{transform:none}
-body.dopen .drawer-veil{display:block}
-.drawer-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
-.drawer-h .t{flex:1}
-.drawer-h .t small{color:var(--blue);font-weight:700;font-size:.72rem}
-.drawer-h .t b{display:block;font-size:1.02rem;margin-top:2px;color:var(--navy);letter-spacing:-.02em}
-.drawer-x{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;flex:none;color:var(--navy)}
-.drawer-x:hover{border-color:var(--blue);color:var(--blue)}
-.drawer-b{padding:16px 18px;overflow:auto;font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}
-.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px 10px;margin:10px 0}
-.kv b{color:var(--muted);font-weight:600}
-.alert{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.78rem}
-.alert.y{background:var(--ambbg);border:1px solid #fedf89;color:var(--ink)}
-.alert.r{background:var(--badbg);border:1px solid #fecdca;color:var(--ink)}
-
-/* painéis */
-.cards2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-@media(max-width:900px){.cards2{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px}
-.panel h2{margin:0 0 4px;font-size:1.05rem;font-family:var(--font);color:var(--navy);font-weight:700}
-.panel p.sub{margin:0 0 12px;color:var(--muted);font-size:.8rem}
-.calc4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:640px){.calc4{grid-template-columns:1fr 1fr}}
-label{font-size:.7rem;font-weight:700;color:var(--navy);display:block;margin-bottom:5px}
-input.num,select.num{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:9px;font-size:.86rem;font-weight:600;background:#fff;color:var(--ink)}
-input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.result{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.86rem}
-.result b{color:var(--emerald-light)}
-
-/* dropzone / analisador */
-.drop{border:1.8px dashed #c3d2e5;border-radius:14px;background:#f9fbfe;padding:22px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s}
-.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft)}
-.drop b{display:block;font-size:.86rem;margin-bottom:4px;color:var(--navy)}
-.drop small{color:var(--muted);font-size:.72rem}
-.verdict{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.84rem;line-height:1.6}
-.verdict.ok{background:var(--emerald-soft);border:1px solid #c7ecd9}
-.verdict.warn{background:var(--ambbg);border:1px solid #fedf89}
-.verdict.no{background:var(--badbg);border:1px solid #fecdca}
-.verdict b.t{font-size:1rem;color:var(--navy)}
-.minitab{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:10px}
-.minitab th{text-align:left;font-size:.6rem;text-transform:uppercase;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);background:#f7fafd;position:static}
-.minitab td{padding:7px 8px;border-bottom:1px solid #edf2f8;vertical-align:top}
-.prog{font-size:.78rem;color:var(--blue);font-weight:700;margin-top:10px;min-height:18px}
-
-/* rodapé */
-.footer{background:var(--navy);color:rgba(255,255,255,.7);margin-top:44px;padding:24px 0 0}
-.footer-grid{display:grid;grid-template-columns:1.5fr .7fr 1.5fr;gap:34px;padding-bottom:22px;align-items:start}
-.footer strong{color:#fff;font-size:.9rem}
-.footer strong.ft{font-family:var(--font);font-weight:800;letter-spacing:-.02em}
-.footer a{color:#fff}
-.footer p{font-size:.75rem;max-width:620px;margin:8px 0 0}
-.footer .donate-code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.7rem;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
-.footer .reveal-link{color:var(--emerald-light);font-size:.7rem}
-.contact-icons{display:flex;gap:10px;margin-top:10px}
-.contact-icons a{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;transition:background .18s,border-color .18s}
-.contact-icons a:hover{background:var(--emerald);border-color:var(--emerald)}
-.contact-icons svg{width:19px;height:19px}
-.btn-outline-l{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 9px;font-size:.7rem;margin-left:6px;cursor:pointer;font-family:inherit;font-weight:700}
-.btn-outline-l:hover{border-color:var(--emerald-light);color:var(--emerald-light)}
-.footer-base{border-top:1px solid rgba(255,255,255,.12);padding-top:12px;padding-bottom:18px}
-.footer-base small,.footer small{color:rgba(255,255,255,.55)}
-@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:22px}}
-
-/* utilidades */
-.skel{background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:sh 1.5s infinite;border-radius:6px;height:14px;margin:4px 0}
-@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:10px;font-size:.8rem;font-weight:600;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.show{opacity:1}
-.printh{display:none}
-
-@media print{
-  .top,.hero,.kpis,.layout,.cards2,footer,.footer,.drawer,.drawer-veil,.toast,.drop,.prog,.noprint,.verdict .btn{display:none!important}
-  body{background:#fff}
-  .page{max-width:none;margin:0;padding:0 8px}
-  .panel{border:0;padding:0;box-shadow:none}
-  .printh{display:block;text-align:center;margin-bottom:12px}
-  .printh b{font-size:17px}
-  .printh small{color:#555}
-  .minitab{font-size:12px}
-  .verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-@media(max-width:900px){
-  .drawer{width:100vw}
-  .kv{grid-template-columns:80px 1fr}
-}
-@media(max-width:760px){
-  .topin{height:auto;padding:12px 16px}
-  .hero{padding:24px 0 60px;border-radius:0 0 24px 24px}
-  .hero-inner{padding:0 16px}
-  .page{margin-top:-34px;padding:0 16px 40px}
-  .gsearch{order:3;flex-basis:100%;min-width:0}
-  .hbtns{order:2;margin-left:auto}
-}
-@media(max-width:460px){
-  .hero h1{font-size:1.85rem}
-  .logo small{display:none}
-  .hbtns .btn{padding:0 12px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
-</style>
+<link rel="stylesheet" href="styles.css?v=20261209a">
 </head>
 <body>
-<header class="top" role="banner"><div class="topin">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="topin">
   <div class="logo"><img class="mk" src="logo.svg?v=1" width="36" height="36" alt=""><span>Consulta <b>CNAE</b><small>Simples Nacional · LC 123/2006 · 2026</small></span></div>
-  <div class="gsearch" role="search">🔍<input id="q" placeholder="Buscar CNAE ou atividade… (ex: 4541206, bebidas, software)" autocomplete="off" aria-label="Buscar CNAE ou atividade"></div>
+  <search><form id="formBuscaTopo" method="get" action="./" style="display:contents">
+  <div class="gsearch"><label class="visually-hidden" for="q">Buscar CNAE ou atividade</label><span aria-hidden="true">🔍</span><input id="q" name="q" placeholder="Buscar CNAE ou atividade… (ex: 4541206, bebidas, software)" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>
+  </form></search>
   <div class="hbtns">
-    <button class="btn ghost" id="btnShare" title="Compartilhar filtros">🔗</button>
+    <button class="btn ghost" id="btnShare" title="Compartilhar filtros" aria-label="Compartilhar filtros"><span aria-hidden="true">🔗</span></button>
     <button class="btn ghost" id="btnCsv" aria-label="Exportar CSV">Exportar</button>
     <a class="btn gh" href="https://github.com/silvioalbqrq" target="_blank" rel="noopener">GitHub</a>
   </div>
@@ -250,7 +41,8 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
   </div>
 </section>
 
-<div class="page">
+<main class="page" id="conteudo" tabindex="-1">
+  <noscript><p class="panel">Esta consulta roda 100% no navegador e precisa de JavaScript ativado. Sem ele, confirme o enquadramento na LC 123/2006 e na Resolução CGSN 140/2018.</p></noscript>
   <div class="kpis" role="group" aria-label="Resumo da base">
     <button class="kpi on" data-k="" aria-pressed="true"><span class="ic i-t" aria-hidden="true">📁</span><span><small>Base total</small><b id="kT">—</b></span></button>
     <button class="kpi" data-k="OPTANTE" aria-pressed="false"><span class="ic i-o" aria-hidden="true">✅</span><span><small>Optantes</small><b id="kO">—</b></span></button>
@@ -259,51 +51,54 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
     <button class="kpi" data-k="MEI" aria-pressed="false"><span class="ic i-m" aria-hidden="true">🧾</span><span><small>Permite MEI</small><b id="kM">—</b></span></button>
   </div>
 
-  <div class="panel" style="margin-top:14px" aria-label="Consultar CNAE ou atividade">
-    <h2>🔎 Consultar CNAE ou atividade</h2>
+  <div class="panel" style="margin-top:14px" aria-labelledby="t-consulta">
+    <h2 id="t-consulta"><span aria-hidden="true">🔎</span> Consultar CNAE ou atividade</h2>
     <p class="sub">Digite o código CNAE ou uma atividade para ver se pode optar pelo Simples, em qual anexo e se depende do Fator R.</p>
     <form id="cqForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <div class="gsearch" style="flex:1;min-width:240px">🔎<input id="cq" placeholder="CNAE ou atividade (ex: 6201501, software, transporte)" autocomplete="off" aria-label="Consultar CNAE ou atividade"></div>
+      <label class="visually-hidden" for="cq">Consultar CNAE ou atividade</label>
+      <div class="gsearch" style="flex:1;min-width:240px"><span aria-hidden="true">🔎</span><input id="cq" name="consulta" placeholder="CNAE ou atividade (ex: 6201501, software, transporte)" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>
       <button class="btn" type="submit">Consultar</button>
     </form>
-    <div id="cqOut" aria-live="polite" style="margin-top:12px"></div>
+    <div id="cqOut" style="margin-top:12px"></div>
   </div>
 
-  <div class="panel" style="margin-top:14px" aria-label="Analisar arquivo com CNAEs">
+  <section class="panel" style="margin-top:14px" aria-labelledby="t-analisar">
     <div class="printh"><b>Consulta CNAE — Análise de enquadramento no Simples Nacional</b><br><small id="printDate"></small></div>
-    <h2 class="noprint">📄 Analisar cartão CNPJ / arquivo</h2>
+    <h2 class="noprint" id="t-analisar"><span aria-hidden="true">📄</span> Analisar cartão CNPJ / arquivo</h2>
     <p class="sub noprint">Envie PDF, imagem (foto/print do cartão CNPJ) ou TXT com CNAEs — extraímos os códigos e dizemos se a empresa pode optar pelo Simples e quais anexos se aplicam. Tudo processado no seu navegador, nada é enviado.</p>
-    <div class="drop" id="dz" role="button" tabindex="0">
+    <label class="drop" id="dz" for="fin">
       <b>Arraste o arquivo aqui ou clique para escolher</b>
       <small>PDF · PNG · JPG · WEBP · TXT (cartão CNPJ da Receita, lista de CNAEs…)</small>
-      <input type="file" id="fin" accept=".pdf,.txt,.text,.png,.jpg,.jpeg,.webp,.bmp" hidden>
-    </div>
-    <div class="prog" id="aprog" aria-live="polite"></div>
+      <input type="file" id="fin" class="visually-hidden" accept=".pdf,.txt,.text,.png,.jpg,.jpeg,.webp,.bmp">
+    </label>
+    <div class="prog" id="aprog"></div>
     <div id="aout"></div>
-  </div>
+  </section>
 
   <div class="layout">
-    <aside class="side" role="complementary" aria-label="Filtros">
+    <aside class="side" aria-label="Filtros">
       <h3>Filtros</h3>
-      <div class="fgroup" id="fStatus" role="radiogroup" aria-label="Situação">
+      <fieldset class="fgroup" id="fStatus">
+        <legend>Situação</legend>
         <label class="fitem"><input type="radio" name="st" value="" checked> Todas <span class="n" id="nAll"></span></label>
         <label class="fitem"><input type="radio" name="st" value="OPTANTE"> Optantes <span class="n" id="nO"></span></label>
         <label class="fitem"><input type="radio" name="st" value="AMBIGUO"> Ambíguos <span class="n" id="nA"></span></label>
         <label class="fitem"><input type="radio" name="st" value="VEDADO"> Vedados <span class="n" id="nV"></span></label>
-      </div>
-      <div class="fgroup"><h3 id="lblAnexo">Anexo</h3><div id="fAnexo" role="group" aria-labelledby="lblAnexo"></div></div>
-      <div class="fgroup"><h3 id="lblDiv">Divisão</h3><select id="fDiv" aria-labelledby="lblDiv"><option value="">Todas as divisões</option></select></div>
-      <div class="fgroup"><label class="fitem"><input type="checkbox" id="fR"> Somente com Fator R</label><label class="fitem"><input type="checkbox" id="fMEI"> Somente MEI <span class="n" id="nM"></span></label></div>
-      <button class="btn ghost" id="btnClear" style="width:100%">Limpar filtros</button>
+      </fieldset>
+      <fieldset class="fgroup"><legend id="lblAnexo">Anexo</legend><div id="fAnexo"></div></fieldset>
+      <div class="fgroup"><label class="side-label" for="fDiv">Divisão</label><select id="fDiv" name="divisao"><option value="">Todas as divisões</option></select></div>
+      <div class="fgroup"><label class="fitem"><input type="checkbox" id="fR" name="fatorR"> Somente com Fator R</label><label class="fitem"><input type="checkbox" id="fMEI" name="mei"> Somente MEI <span class="n" id="nM"></span></label></div>
+      <button class="btn ghost" id="btnClear" style="width:100%" type="button">Limpar filtros</button>
     </aside>
 
-    <div class="main" role="main">
+    <div class="main">
       <div class="main-h"><b id="rcount">Carregando…</b><span>· clique na linha para abrir a ficha</span></div>
-      <div style="overflow:auto;max-height:560px" role="region" aria-label="Tabela de resultados"><table>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cnaeCaption"><table id="cnaeTable">
+        <caption id="cnaeCaption" class="visually-hidden">Resultados da consulta CNAE</caption>
         <thead><tr><th scope="col">CNAE</th><th scope="col">Descrição</th><th scope="col">Situação</th><th scope="col">Anexos</th><th scope="col">Fator R</th><th scope="col">MEI</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
-      <button class="more" id="btnMore">Mostrar mais</button>
+      <button class="more" id="btnMore" type="button">Mostrar mais</button>
     </div>
   </div>
 
@@ -312,12 +107,12 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
       <h2>Simulador de alíquota efetiva</h2>
       <p class="sub">LC 155/2016 · Efetiva = [(RBT12 × nominal) − dedução] ÷ RBT12</p>
       <div class="calc4">
-        <div><label for="rbt">RBT12 (R$)</label><input class="num" id="rbt" type="number" value="250000" min="0"></div>
-        <div><label for="mes">Mês (R$)</label><input class="num" id="mes" type="number" value="25000" min="0"></div>
-        <div><label for="folha">Folha 12m (R$)</label><input class="num" id="folha" type="number" value="80000" min="0"></div>
-        <div><label for="anexo">Anexo</label><select class="num" id="anexo"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option></select></div>
+        <div><label for="rbt">RBT12 (R$)</label><input class="num" id="rbt" name="rbt12" type="text" inputmode="decimal" value="250000"></div>
+        <div><label for="mes">Mês (R$)</label><input class="num" id="mes" name="mes" type="text" inputmode="decimal" value="25000"></div>
+        <div><label for="folha">Folha 12m (R$)</label><input class="num" id="folha" name="folha12m" type="text" inputmode="decimal" value="80000"></div>
+        <div><label for="anexo">Anexo</label><select class="num" id="anexo" name="anexo"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option></select></div>
       </div>
-      <div class="result" id="out" aria-live="polite">—</div>
+      <div class="result" id="out">—</div>
     </div>
     <div class="panel">
       <h2>Como ler o dashboard</h2>
@@ -334,13 +129,13 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
       </div>
     </div>
   </div>
-</div>
+  <p id="anuncio" class="visually-hidden" role="status"></p>
+</main>
 
-<div class="drawer-veil" id="veil" aria-hidden="true"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-label="Ficha do CNAE" aria-modal="true" aria-hidden="true" inert>
-  <div class="drawer-h"><div class="t"><small id="dCode"></small><b id="dDesc"></b><span id="dPill"></span></div><button class="drawer-x" id="dClose" aria-label="Fechar ficha">✕</button></div>
+<dialog class="drawer" id="drawer" aria-labelledby="dDesc" closedby="any">
+  <div class="drawer-h"><div class="t"><small id="dCode"></small><h1 id="dDesc" tabindex="-1" autofocus></h1><span id="dPill"></span></div><button class="drawer-x" id="dClose" type="button" aria-label="Fechar ficha">✕</button></div>
   <div class="drawer-b" id="dBody"></div>
-</aside>
+</dialog>
 <div class="toast" id="toast"></div>
 <footer class="footer">
 <div style="max-width:1280px;margin:0 auto;padding-left:20px;padding-right:20px">
@@ -367,302 +162,8 @@ input.num:focus,select.num:focus{outline:none;border-color:var(--blue);box-shado
 </div>
 </footer>
 
-<script src="logic.js?v=20261103-02"></script>
-<script src="dados.js?v=20261103-02"></script>
-<script>
-const {TAB,norm,soDig,fmtC,extractCnaes,splitSections,companyInfo,rateFor,verdictFor}=CNAELogic;
-const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let DATA=[],BASE={},st="",anexos=new Set(),div="",frOnly=false,meiOnly=false,limit=60;
-const toast=document.getElementById("toast");
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200);}
-
-function applyFromURL(){
-  const p=new URLSearchParams(location.search);
-  if(p.get("q"))document.getElementById("q").value=p.get("q");
-  if(["","OPTANTE","AMBIGUO","VEDADO"].includes(p.get("st")))st=p.get("st");
-  if(p.get("anexo"))p.get("anexo").split(",").filter(a=>TAB[a]).forEach(a=>anexos.add(a));
-  if(/^\d{2}$/.test(p.get("div")||""))div=p.get("div");
-  if(p.get("fr")==="1")frOnly=true;
-  if(p.get("mei")==="1")meiOnly=true;
-}
-
-function boot(cls,mini){
-  DATA=cls||[];BASE=mini||{};
-  applyFromURL();
-  const c=s=>DATA.filter(x=>x.status===s).length;
-  const m=DATA.filter(x=>x.mei==="SIM").length;
-  kT.textContent=DATA.length;kO.textContent=c("OPTANTE");kA.textContent=c("AMBIGUO");kV.textContent=c("VEDADO");kM.textContent=m;
-  nAll.textContent=DATA.length;nO.textContent=c("OPTANTE");nA.textContent=c("AMBIGUO");nV.textContent=c("VEDADO");nM.textContent=m;
-  const an=["I","II","III","IV","V"];
-  fAnexo.innerHTML=an.map(a=>{const n=DATA.filter(x=>(x.anexos||"").split(",").includes(a)).length;return '<label class="fitem"><input type="checkbox" value="'+a+'"'+(anexos.has(a)?" checked":'')+'> Anexo '+a+' <span class="n">'+n+'</span></label>';}).join("");
-  fAnexo.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{anexos=new Set([...fAnexo.querySelectorAll("input:checked")].map(x=>x.value));limit=60;render();}));
-  const divs=[...new Set(DATA.map(x=>x.divisao))].sort();
-  fDiv.innerHTML='<option value="">Todas as divisões</option>'+divs.map(d=>'<option value="'+d+'"'+(div===d?" selected":'')+'>Divisão '+d+'</option>').join("");
-  if(st){const r=document.querySelector('#fStatus input[value="'+st+'"]');if(r)r.checked=true;}
-  document.querySelectorAll(".kpi").forEach(x=>x.classList.toggle("on",x.dataset.k===st||(st===""&&x.dataset.k==="")||(meiOnly&&x.dataset.k==="MEI")));
-  if(frOnly)fR.checked=true;
-  if(meiOnly)fMEI.checked=true;
-  render();
-}
-
-rcount.innerHTML='<div class="skel" style="width:120px"></div><div class="skel" style="width:200px"></div>';
-if(window.RADAR_DATA&&window.RADAR_DATA.length){boot(window.RADAR_DATA,window.RADAR_BASE||{});}
-else{fetch("dados.js?v=20261103-02").then(r=>r.text()).then(t=>{(0,eval)(t);boot(window.RADAR_DATA,window.RADAR_BASE||{});}).catch(()=>{rcount.textContent="Erro ao carregar dados. Abra via servidor HTTP."});}
-if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js").catch(e=>console.warn("Service worker:",e));}
-
-function pill(s){if(s==="DESATIVADA")return '<span class="pill p-des">DESATIVADA</span>';if(s==="OPTANTE")return '<span class="pill p-ok">OPTANTE</span>';if(s==="VEDADO")return '<span class="pill p-bad">VEDADO</span>';return '<span class="pill p-amb">AMBÍGUO</span>';}
-function revBadge(x){return x&&x.revisar?' <span class="pill p-rev" title="Classificação por regra — confirme antes de concluir">VALIDAR</span>':"";}
-
-function buscaTexto(q){
-  const d=soDig(q);
-  if(d.length>=2&&/\d/.test(q))return DATA.filter(x=>x.id.includes(d));
-  if(q.length<2)return DATA;
-  const SIN={venda:"comercio",carro:"veiculo",advocacia:"advocat",ti:"tecnologia",software:"programa",medico:"medic"};
-  const termos=q.split(/\s+/).map(t=>SIN[t]||t);
-  return DATA.map(x=>{const b=BASE[x.id];const h=norm(x.descricao+" "+(((b&&(b.a||b.ativ))||[]).join(" ")));let s=0;const ok=termos.every(t=>{if(h.includes(t)){s+=t.length;return true;}return false;});return ok?{x,s}:null;}).filter(Boolean).sort((a,b)=>b.s-a.s).map(o=>o.x);
-}
-
-function filtrados(){
-  const q=norm(document.getElementById("q").value.trim());
-  let arr=buscaTexto(q);
-  if(st)arr=arr.filter(x=>x.status===st);
-  if(anexos.size)arr=arr.filter(x=>(x.anexos||"").split(",").some(a=>anexos.has(a)));
-  if(div)arr=arr.filter(x=>x.divisao===div);
-  if(frOnly)arr=arr.filter(x=>x.fatorR==="SIM");
-  if(meiOnly)arr=arr.filter(x=>x.mei==="SIM");
-  return arr;
-}
-
-function render(){
-  const arr=filtrados();
-  rcount.innerHTML="<b>"+arr.length+"</b> resultado(s)";
-  tb.innerHTML=arr.slice(0,limit).map(x=>'<tr data-id="'+x.id+'" tabindex="0" role="row"><td class="mono">'+x.cnae+'</td><td>'+x.descricao+'<div style="font-size:11.5px;color:var(--mut)">Divisão '+x.divisao+'</div></td><td>'+pill(x.status)+revBadge(x)+'</td><td>'+(x.anexos?x.anexos.split(",").map(a=>'<span class="tag">'+a+'</span>').join(" "):"—")+'</td><td>'+(x.fatorR==="SIM"?"Sim":"—")+'</td><td>'+(x.mei==="SIM"?'<span class="pill p-mei">MEI</span>':"—")+'</td></tr>').join("")||'<tr><td colspan="6"><div class="empty">Nenhum resultado. Ajuste a busca ou limpe os filtros.</div></td></tr>';
-  btnMore.style.display=arr.length>limit?"block":"none";
-  btnMore.textContent="Mostrar mais ("+(arr.length-limit)+" restantes)";
-  tb.querySelectorAll("tr[data-id]").forEach(r=>{r.addEventListener("click",()=>openD(r.dataset.id));r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openD(r.dataset.id);}});});
-}
-
-function openD(id){
-  const x=DATA.find(v=>v.id===id);if(!x)return;
-  const b=BASE[id],notas=b?((b.obs||b.o)||[]).slice(0,2):[];
-  const ocups=(x.mei_ocup||[]).filter(Boolean);
-  lastFocus=document.activeElement;
-  dCode.textContent=x.cnae+" · Divisão "+x.divisao;dDesc.textContent=x.descricao;dPill.innerHTML=pill(x.status)+revBadge(x)+(x.mei==="SIM"?' <span class="pill p-mei">MEI</span>':"");
-  let html='<div class="kv"><b>Anexos</b><span>'+(x.anexos&&x.anexos!=="?"?x.anexos:(x.status==="VEDADO"?"— (vedado)":x.status==="DESATIVADA"?"—":"— (a validar)"))+'</span><b>Fator R</b><span>'+(x.fatorR==="SIM"?"Sim — folha ÷ receita ≥ 28% → III, senão V":"Não")+'</span><b>Base legal</b><span>'+(x.base||"—")+'</span><b>Motivo</b><span>'+x.motivo+' ('+x.origem+')</span></div>';
-  if(x.fatorR==="SIM")html+='<div class="alert y"><b>Ambíguo / Fator R.</b> Calcule na seção Simulador.</div>';
-  if(x.status==="AMBIGUO"&&x.fatorR!=="SIM")html+='<div class="alert y"><b>Ambíguo — Anexo VII.</b> A opção é aceita com declaração de que a empresa não exerce a parte impeditiva.</div>';
-  if(x.status==="VEDADO")html+='<div class="alert r"><b>Vedado</b> ('+((x.base||"").includes("Anexo VI")?"Anexo VI, Res. CGSN 140/2018":"art. 17, LC 123/2006")+'). Sem anexo.</div>';
-  if(x.revisar)html+='<div class="alert y"><b>Classificação a validar.</b> Esta linha veio de regra por divisão, não de revisão individual — confirme o enquadramento.</div>';
-  if(x.status==="DESATIVADA")html+='<div class="alert y"><b>Código 2.2 desativado.</b> Use o correspondente.</div>';
-  if(x.mei==="SIM")html+='<div class="alert y"><b>Permite MEI</b> (Anexo XI, Res. CGSN 140/2018)'+(x.mei_iss?' · ISS no DAS: <b>'+(x.mei_iss==="S"?"sim":"não")+'</b>':"")+'.'+(ocups.length?'<br><b>Ocupações:</b> '+ocups.join(" · "):"")+'</div>';
-  if(notas.length)html+='<div style="margin-top:10px;color:var(--mut)"><b>Notas IBGE</b><br>'+notas.join("<br>")+'</div>';
-  const primAnexo=(x.anexos||"").split(",").find(a=>TAB[a]);
-  if(primAnexo)html+='<div style="margin-top:14px"><button class="btn" onclick="fillAnexo(\''+primAnexo+'\')">Preencher anexo no simulador ↓</button></div>';
-  dBody.innerHTML=html;
-  document.body.classList.add("dopen");
-  drawer.removeAttribute("inert");
-  drawer.setAttribute("aria-hidden","false");
-  dClose.focus();
-}
-
-function fillAnexo(a){if(!TAB[a])return;anexoEl.value=a;calc();showToast("Anexo "+a+" preenchido no simulador");}
-
-let lastFocus=null;
-function closeD(){
-  if(!document.body.classList.contains("dopen"))return;
-  document.body.classList.remove("dopen");
-  drawer.setAttribute("aria-hidden","true");
-  drawer.setAttribute("inert","");
-  if(lastFocus&&document.contains(lastFocus)&&lastFocus!==document.body)lastFocus.focus();
-  else document.getElementById("q").focus();
-  lastFocus=null;
-}
-dClose.onclick=closeD;veil.onclick=closeD;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();});
-
-let t=null;q.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{limit=60;render();updateURL();},130);});
-
-const cq=document.getElementById("cq"),cqOut=document.getElementById("cqOut");
-function consultar(){
-  const qv=norm(cq.value.trim());
-  if(!qv){cqOut.innerHTML="";return;}
-  const d=soDig(qv),arr=buscaTexto(qv);
-  const x=arr.find(v=>v.id===d)||(d.length>=5?arr.find(v=>v.id.startsWith(d)):null);
-  if(x){
-    cqOut.innerHTML='<div style="border:1.5px solid var(--line);border-radius:10px;padding:12px">'+
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">'+x.cnae+'</span>'+pill(x.status)+revBadge(x)+(x.mei==="SIM"?'<span class="pill p-mei">MEI</span>':"")+'</div>'+
-      '<div style="margin:6px 0 10px;font-weight:600">'+x.descricao+'</div>'+
-      '<div class="kv" style="margin:0"><b>Anexos</b><span>'+(x.anexos||"—")+'</span><b>Fator R</b><span>'+(x.fatorR==="SIM"?"Sim — folha ÷ receita ≥ 28% → III, senão V":"Não")+'</span><b>Base legal</b><span>'+(x.base||"—")+'</span><b>Motivo</b><span>'+x.motivo+'</span></div>'+
-      '<div style="margin-top:10px"><button class="btn ghost" onclick="openD(\''+x.id+'\')">Ver ficha completa</button></div></div>';
-    return;
-  }
-  if(!arr.length){cqOut.innerHTML='<div class="empty">Nenhum CNAE ou atividade encontrada. Tente outro termo.</div>';return;}
-  cqOut.innerHTML='<div style="font-size:12.5px;color:var(--mut);margin-bottom:6px"><b>'+arr.length+'</b> resultado(s) — clique para abrir a ficha:</div>'+
-    arr.slice(0,6).map(v=>'<button class="btn ghost" style="display:flex;width:100%;justify-content:space-between;gap:10px;margin:4px 0;text-align:left" onclick="openD(\''+v.id+'\')"><span><span class="mono">'+v.cnae+'</span> · '+v.descricao+'</span>'+pill(v.status)+'</button>').join("");
-}
-document.getElementById("cqForm").addEventListener("submit",e=>{e.preventDefault();consultar();});
-
-document.querySelectorAll(".kpi").forEach(k=>k.addEventListener("click",()=>{
-  document.querySelectorAll(".kpi").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");});
-  k.classList.add("on");k.setAttribute("aria-pressed","true");
-  if(k.dataset.k==="MEI"){st="";meiOnly=true;document.querySelector('#fStatus input[value=""]').checked=true;fMEI.checked=true;}
-  else{st=k.dataset.k;meiOnly=false;fMEI.checked=false;document.querySelector('#fStatus input[value="'+st+'"]').checked=true;}
-  limit=60;render();updateURL();
-}));
-fStatus.addEventListener("change",e=>{st=e.target.value;document.querySelectorAll(".kpi").forEach(x=>{x.classList.toggle("on",x.dataset.k===st);x.setAttribute("aria-pressed",x.dataset.k===st?"true":"false");});limit=60;render();updateURL();});
-fDiv.addEventListener("change",e=>{div=e.target.value;limit=60;render();updateURL();});
-fR.addEventListener("change",e=>{frOnly=e.target.checked;limit=60;render();updateURL();});
-fMEI.addEventListener("change",e=>{meiOnly=e.target.checked;document.querySelectorAll(".kpi").forEach(x=>{const on=meiOnly?x.dataset.k==="MEI":x.dataset.k===st;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");});limit=60;render();updateURL();});
-btnMore.onclick=()=>{limit+=120;render();};
-btnClear.onclick=()=>{st="";anexos.clear();div="";frOnly=false;meiOnly=false;q.value="";fDiv.value="";fR.checked=false;fMEI.checked=false;document.querySelector('#fStatus input[value=""]').checked=true;fAnexo.querySelectorAll("input").forEach(i=>i.checked=false);document.querySelectorAll(".kpi").forEach((x,i)=>{x.classList.toggle("on",i===0);x.setAttribute("aria-pressed",i===0?"true":"false");});limit=60;render();history.replaceState(null,"",""+location.pathname);};
-btnCsv.onclick=()=>{
-  const arr=filtrados();
-  const csv="cnae;descricao;divisao;status;anexos;fatorR;base_legal;mei;mei_iss;mei_ocupacoes;motivo\n"+arr.map(x=>[x.cnae,'"'+x.descricao.replace(/"/g,'""')+'"',x.divisao,x.status,x.anexos,x.fatorR,'"'+((x.base||"")).replace(/"/g,'""')+'"',x.mei||"",x.mei_iss||"",'"'+((x.mei_ocup||[]).join(" | ")).replace(/"/g,'""')+'"','"'+(x.motivo||"").replace(/"/g,'""')+'"'].join(";")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="consulta-cnae.csv";a.click();
-};
-btnShare.onclick=()=>{
-  const p=new URLSearchParams();
-  const q=document.getElementById("q").value.trim();if(q)p.set("q",q);
-  if(st)p.set("st",st);
-  if(anexos.size)p.set("anexo",[...anexos].join(","));
-  if(div)p.set("div",div);
-  if(frOnly)p.set("fr","1");
-  if(meiOnly)p.set("mei","1");
-  const url=location.origin+location.pathname+(p.size?"?"+p:"");
-  navigator.clipboard.writeText(url).then(()=>showToast("Link copiado!")).catch(()=>{prompt("Copie o link:",url);});
-};
-function updateURL(){
-  const p=new URLSearchParams();
-  const q=document.getElementById("q").value.trim();if(q)p.set("q",q);
-  if(st)p.set("st",st);
-  if(anexos.size)p.set("anexo",[...anexos].join(","));
-  if(div)p.set("div",div);
-  if(frOnly)p.set("fr","1");
-  if(meiOnly)p.set("mei","1");
-  history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
-}
-
-function calc(){
-  const rbt=Math.max(0,+rbtEl.value||0),mes=Math.max(0,+mesEl.value||0),fol=Math.max(0,+folhaEl.value||0),an=anexoEl.value;
-  if(rbt>4800000){out.innerHTML="<b>Fora do Simples Nacional</b> — RBT12 acima de "+BRL(4800000)+". O simulador não se aplica.";return;}
-  const r=rateFor(an,rbt);if(!r){out.textContent="—";return;}
-  let ex="";
-  if(an==="V"&&rbt>0){const fr=fol/rbt;ex=" · Fator R "+(fr*100).toFixed(1)+"% "+(fr>=.28?"→ sugere III":"→ fica no V");}
-  out.innerHTML="Anexo <b>"+an+"</b> · nominal "+r.f[1]+"% − "+BRL(r.f[2])+" · <b>efetiva "+r.ef.toFixed(2)+"%</b> · DAS ≈ <b>"+BRL(mes*r.ef/100)+"</b>"+ex+(an==="IV"?" · +CPP fora":"");
-}
-const rbtEl=document.getElementById("rbt"),mesEl=document.getElementById("mes"),folhaEl=document.getElementById("folha"),anexoEl=document.getElementById("anexo");
-let cT=null;
-[rbtEl,mesEl,folhaEl].forEach(el=>el.addEventListener("input",()=>{clearTimeout(cT);cT=setTimeout(calc,300);}));
-anexoEl.addEventListener("change",calc);
-calc();
-
-/* ===== Analisador de arquivo (PDF / imagem / TXT) ===== */
-function loadScriptOnce(src,integrity){
-  return new Promise((res,rej)=>{
-    if([...document.scripts].some(s=>s.src===src||s.getAttribute("src")===src))return res();
-    const s=document.createElement("script");s.src=src;
-    if(integrity){s.integrity=integrity;s.crossOrigin="anonymous";}
-    s.onload=res;s.onerror=()=>rej(new Error("Falha ao carregar "+src));document.head.appendChild(s);
-  });
-}
-function setProg(t){document.getElementById("aprog").textContent=t||"";}
-function byId7(d){return DATA.find(v=>v.id===d);}
-async function textFromPdf(buf){
-  if(typeof pdfjsLib==="undefined")await loadScriptOnce("pdf.min.js?v=20261103-02");
-  if(pdfjsLib.GlobalWorkerOptions&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js?v=20261103-02";
-  const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
-  let txt="";
-  const n=Math.min(pdf.numPages,10);
-  for(let p=1;p<=n;p++){
-    const pg=await pdf.getPage(p);
-    const tc=await pg.getTextContent();
-    txt+=tc.items.map(i=>i.str).join("\n")+"\n";
-  }
-  if(txt.trim().length<50){
-    txt="";
-    for(let p=1;p<=n;p++){
-      setProg("OCR da página "+p+" de "+n+"…");
-      const pg=await pdf.getPage(p);
-      const vp=pg.getViewport({scale:2});
-      const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
-      await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
-      const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
-      txt+=await textFromImage(blob)+"\n";
-    }
-  }
-  return txt;
-}
-async function textFromImage(file){
-  setProg("Carregando OCR (primeira vez demora um pouco)…");
-  if(typeof Tesseract==="undefined")await loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js","sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F");
-  const r=await Tesseract.recognize(file,"por",{logger:pg=>{if(pg.status==="recognizing text")setProg("Lendo imagem… "+Math.round((pg.progress||0)*100)+"%");}});
-  return (r&&r.data&&r.data.text)||"";
-}
-function analyzeText(text,fname){
-  const codes=extractCnaes(text,byId7);
-  const box=document.getElementById("aout");
-  if(!codes.length){box.innerHTML='<div class="verdict warn"><b class="t">Nenhum CNAE encontrado</b> em '+esc(fname)+'. Verifique se o arquivo contém códigos no formato 00.00-0-00.</div>';setProg("");return;}
-  const {iP,iS}=splitSections(text);
-  const info=companyInfo(text);
-  const rows=codes.map(c=>{
-    const x=byId7(c.raw);
-    const papel=(iS>=0&&c.pos>iS)?"Secundária":((iP>=0&&c.pos>iP)?"Principal":"Identificada");
-    return {cnae:c.raw,papel,x};
-  });
-  const v=verdictFor(rows);
-  let html='<div class="noprint" style="text-align:right;margin-bottom:8px"><button class="btn ghost" onclick="window.print()">🖨️ Imprimir análise</button></div>';
-  html+='<div class="verdict '+v.cls+'"><b class="t">'+v.ico+" "+(info.razao?esc(info.razao)+" ":"")+(info.cnpj?"· "+esc(info.cnpj):"")+'</b><br>'+v.txt;
-  if(v.anx.length&&!v.ved.length)html+='<br>Anexo(s) da empresa: <b>'+v.anx.join(", ")+"</b> "+v.anx.map(a=>'<button class="btn" style="padding:4px 10px;font-size:12px;margin:2px" onclick="fillAnexo(\''+a+'\')">Simular '+a+"</button>").join("");
-  if(v.anx.length>1)html+="<br><small>Receitas de anexos diferentes são segregadas e calculadas separadamente.</small>";
-  if(v.meiTxt)html+="<br>"+v.meiTxt;
-  html+="</div>";
-  html+='<table class="minitab"><thead><tr><th>CNAE</th><th>Papel</th><th>Descrição</th><th>Situação</th><th>Anexo</th><th>Base legal</th><th>MEI</th></tr></thead><tbody>'
-    +rows.map(r=>"<tr><td class=\"mono\">"+fmtC(r.cnae)+"</td><td>"+r.papel+"</td><td>"+(r.x?r.x.descricao:"<i>não encontrado</i>")+"</td><td>"+(r.x?pill(r.x.status)+revBadge(r.x):"—")+"</td><td>"+(r.x&&r.x.anexos&&r.x.anexos!=="?"?r.x.anexos:"—")+"</td><td><small>"+(r.x&&r.x.base?r.x.base:"—")+"</small></td><td>"+(r.x&&r.x.mei==="SIM"?"Sim":"—")+"</td></tr>").join("")+"</tbody></table>";
-  box.innerHTML=html;setProg("");
-  document.getElementById("printDate").textContent="Emitido em "+new Date().toLocaleString("pt-BR")+(info.razao?" · "+info.razao:"")+(info.cnpj?" · "+info.cnpj:"");
-}
-async function handleFile(f){
-  if(!f)return;
-  if(!DATA.length){setProg("Aguarde o carregamento da base e tente de novo.");return;}
-  const MAXB=15*1024*1024;
-  if(f.size&&f.size>MAXB){setProg("");document.getElementById("aout").innerHTML='<div class="verdict warn"><b class="t">Arquivo muito grande</b><br>Limite de 15 MB — comprima o PDF/imagem ou envie um TXT com os CNAEs.</div>';return;}
-  const name=(f.name||"arquivo").toLowerCase();
-  setProg("Lendo "+f.name+"…");
-  document.getElementById("aout").innerHTML="";
-  try{
-    let text="";
-    if(name.endsWith(".txt")||name.endsWith(".text")||f.type.startsWith("text")){text=await f.text();}
-    else if(name.endsWith(".pdf")||f.type==="application/pdf"){setProg("Extraindo texto do PDF…");text=await textFromPdf(await f.arrayBuffer());}
-    else if(f.type.startsWith("image")||/\.(png|jpe?g|webp|bmp)$/.test(name)){text=await textFromImage(f);}
-    else{text=await f.text();}
-    setProg("Analisando CNAEs…");
-    analyzeText(text,f.name||"arquivo");
-  }catch(e){setProg("");document.getElementById("aout").innerHTML='<div class="verdict warn"><b class="t">Não foi possível ler o arquivo</b><br>'+esc(e&&e.message?e.message:"")+(location.protocol==="file:"?'<br>Dica: abra o site via servidor HTTP para usar PDF/imagem. TXT funciona em qualquer modo.':"")+"</div>";}
-}
-dz.addEventListener("click",()=>fin.click());
-dz.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fin.click();}});
-["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over");}));
-["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over");}));
-dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];handleFile(f);});
-fin.addEventListener("change",()=>{handleFile(fin.files[0]);fin.value="";});
-
-/* ===== Rodapé Hub Fiscal: copiar chaves / revelar completa ===== */
-document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
-  const t=b.getAttribute("data-full")||"";
-  const done=()=>{const o=b.textContent;b.textContent="Copiado!";setTimeout(()=>{b.textContent=o;},1500);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{prompt("Copie:",t);});}
-  else{prompt("Copie:",t);}
-}));
-document.querySelectorAll("[data-reveal]").forEach(a=>a.addEventListener("click",e=>{
-  e.preventDefault();
-  const box=a.closest(".donate-item")?a.closest(".donate-item").querySelector(".donate-code"):null;
-  if(!box)return;
-  const full=a.getAttribute("data-full"),short=a.getAttribute("data-short");
-  const showFull=box.textContent!==full;
-  box.textContent=showFull?full:short;
-  a.textContent=showFull?"ocultar":"ver completa";
-}));
-</script>
+<script src="logic.js?v=20261209a" defer></script>
+<script src="dados.js?v=20261209a" defer></script>
+<script src="assets/app.js?v=20261209a" defer></script>
 </body>
 </html>
