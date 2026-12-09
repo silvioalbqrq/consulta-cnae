@@ -1,6 +1,6 @@
 /* Service worker — cache do shell e da base para uso offline.
    Ao publicar uma nova versão, atualize VERSION junto com <meta name="asset-v">. */
-const VERSION = "20261209a";
+const VERSION = "20261209b";
 const SHELL = `confcnae-shell-${VERSION}`;
 const DATA = `confcnae-data-${VERSION}`;
 

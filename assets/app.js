@@ -235,8 +235,8 @@ function loadScriptOnce(src,integrity){
 function setProg(t){document.getElementById("aprog").textContent=t||"";}
 function byId7(d){return DATA.find(v=>v.id===d);}
 async function textFromPdf(buf){
-  if(typeof pdfjsLib==="undefined")await loadScriptOnce("pdf.min.js?v=20261209a");
-  if(pdfjsLib.GlobalWorkerOptions&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js?v=20261209a";
+  if(typeof pdfjsLib==="undefined")await loadScriptOnce("pdf.min.js?v=20261209b");
+  if(pdfjsLib.GlobalWorkerOptions&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js?v=20261209b";
   const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
   let txt="";
   const n=Math.min(pdf.numPages,10);
