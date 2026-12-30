@@ -68,3 +68,5 @@ Abra `http://localhost:8000/`. TXT funciona via `file://`; PDF/imagem precisam d
 ## Critérios
 
 Art. 17 e Anexo VI da Res. CGSN 140/2018 (vedado), Anexo VII (ambíguo com declaração), Fator R / multi-anexo (ambíguo), resto optante com anexo I–V (LC 123/147/155, CGSN 140/2018). Ferramenta educacional — não substitui parecer técnico ou assessoria contábil.
+
+**Aviso de vigência (atualizado em 30/12/2026):** o simulador de alíquota efetiva usa a sistemática atual dos Anexos I a V da Resolução CGSN nº 140/2018, válida também em janeiro e fevereiro de 2027 pela Resolução CGSN nº 200/2026 (DAS do bimestre pela tributação em vigor em 31/12/2026, sem apuração nem parcela de IBS/CBS no Simples); a mudança de IBS/CBS começa em 01/03/2027.
